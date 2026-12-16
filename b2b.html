@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B2B Playable Ads &amp; White-Label HTML5 Games · Indie Craft Studio</title>
+<meta name="description" content="Ultra-lightweight (<50 KB) single-file HTML5 Playable Ads (AppLovin, Meta, Unity MRAID 2.0/3.0) and custom white-label branded mini-games for mobile UA teams & F&B brands.">
+<style>
+@font-face { font-family: 'Lora'; src: url('./fonts/Lora.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'BeVietnam'; src: url('./fonts/BeVietnamPro-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BeVietnam'; src: url('./fonts/BeVietnamPro-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+:root { --bg:#130f0d; --surface:#1c1613; --border:rgba(214,167,76,0.24); --ink:#f5ede0; --muted:#b9ac9b; --gold:#d6a74c; --rose:#e35d70; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'BeVietnam',system-ui,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--border);background:rgba(19,15,13,.9);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.brand{font-family:'Lora',serif;font-size:19px;font-weight:700;color:#fff4df}
+.pill{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.pill:hover{border-color:var(--gold)}
+
+.grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:32px;padding:42px 0 56px;align-items:start}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+h1{font-family:'Lora',serif;font-size:clamp(30px,4.5vw,44px);line-height:1.12;color:#fff6e6;margin-bottom:14px}
+.lead{font-size:15px;color:var(--muted);margin-bottom:22px}
+
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.spec{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+.spec strong{display:block;font-size:14px;color:#ffe6b5;margin-bottom:4px}
+.spec span{font-size:12.5px;color:var(--muted)}
+
+.reskin-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:22px}
+.reskin-box h3{font-family:'Lora',serif;font-size:17px;color:#fff3de;margin-bottom:10px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{padding:7px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.sw:hover{border-color:var(--gold)}
+
+.phone-wrap{display:flex;flex-direction:column;align-items:center}
+.phone{width:340px;max-width:100%;height:640px;border-radius:36px;border:6px solid #2e241f;box-shadow:0 24px 64px rgba(0,0,0,.65),0 0 0 1px var(--border);overflow:hidden;background:#1a100d}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.phone-cap{margin-top:10px;font-size:12px;color:var(--gold);font-weight:600}
+
+@media (max-width:860px){.grid{grid-template-columns:1fr}.spec-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./index.html">← Indie Craft Studio</a>
+    <a class="pill" href="./demos/boba-playable-ad.html" target="_blank" rel="noopener">Open Fullscreen Ad Demo ↗</a>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section>
+    <div class="eyebrow">B2B CREATIVE SERVICES · PLAYABLE ADS &amp; WHITE-LABEL</div>
+    <h1>14 KB Single-File Playable Ads &amp; Branded Mini-Games.</h1>
+    <p class="lead">Built for mobile UA teams, F&amp;B / retail campaigns, and HTML5 publishers. Zero external network calls, instant first-touch gameplay, and 10-second white-label brand reskinning.</p>
+
+    <div class="spec-grid">
+      <div class="spec">
+        <strong>14.4 KB Single HTML</strong>
+        <span>350× under AppLovin / Meta / Unity 5 MB cap. Instant feed load on 3G/4G.</span>
+      </div>
+      <div class="spec">
+        <strong>Multi-Network Compliant</strong>
+        <span>MRAID 2.0/3.0 (<code>mraid.open</code>), Meta (<code>FbPlayableAd</code>), Google <code>ExitApi</code>, mute-on-load &amp; pause-on-blur.</span>
+      </div>
+      <div class="spec">
+        <strong>White-Label Licensing</strong>
+        <span>Reskin <em>Boba Drop!</em>, <em>Bánh Mì Rush!</em>, or <em>Tiny Rooftop 3D</em> with your brand palette, menu items &amp; coupon CTA.</span>
+      </div>
+      <div class="spec">
+        <strong>Fast Turnaround</strong>
+        <span>Live interactive prototype in 48 hours; verified in headless Chromium with 0 external requests.</span>
+      </div>
+    </div>
+
+    <div class="reskin-box">
+      <h3>Live White-Label Reskin Test (Click to Swatch the Live Ad →)</h3>
+      <div class="swatches">
+        <button class="sw" data-name="BOBA DROP!" data-accent="#e35d70">🧋 Boba Drop! (Rose)</button>
+        <button class="sw" data-name="MATCHA CLUB" data-accent="#2ea66a">🍵 Matcha Club (Jade)</button>
+        <button class="sw" data-name="SAIGON CAFÉ" data-accent="#d97724">☕ Saigon Café (Amber)</button>
+        <button class="sw" data-name="TARO HOUSE" data-accent="#8b5cf6">🟣 Taro House (Violet)</button>
+      </div>
+    </div>
+
+    <div style="font-size:13px;color:var(--muted);">
+      Licensing or custom Playable Ad inquiries: reach out on <a href="https://bsky.app/profile/trungforwork17.bsky.social" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;">Bluesky (@trungforwork17.bsky.social)</a> or explore our <a href="./index.html" style="color:var(--gold);text-decoration:underline;">5 live interactive releases</a>.
+    </div>
+  </section>
+
+  <aside class="phone-wrap">
+    <div class="phone">
+      <iframe id="adFrame" src="./demos/boba-playable-ad.html" title="Live MRAID + Meta Playable Ad Demo"></iframe>
+    </div>
+    <div class="phone-cap">Live 9:16 Single-File Playable Ad · Tap inside to play!</div>
+  </aside>
+</main>
+
+<script>
+document.querySelectorAll('.sw').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var f = document.getElementById('adFrame');
+    if (f && f.contentWindow && f.contentWindow.__PLAYABLE__) {
+      f.contentWindow.__PLAYABLE__.applyTheme(btn.dataset.name, btn.dataset.accent);
+    }
+  });
+});
+</script>
+<script src="./telemetry.js" defer></script>
+</body>
+</html>

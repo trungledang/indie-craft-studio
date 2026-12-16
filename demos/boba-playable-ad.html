@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="ad.size" content="width=320,height=480">
+<title>Boba Drop! — Interactive Playable Ad (MRAID 2.0/3.0 + Meta)</title>
+<script>
+// White-Label Brand Configuration (10-second B2B reskin!)
+window.BRAND_THEME = {
+  brandName: "BOBA DROP!",
+  tagline: "Tap to Merge Café Treats!",
+  ctaText: "PLAY FULL GAME FREE",
+  ctaUrl: "https://trungledang.github.io/boba-drop/",
+  accentColor: "#e35d70",
+  goldColor: "#f7c65c",
+  durationSec: 25
+};
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#211512;color:#fff6e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 12px 14px;background:radial-gradient(ellipse at 50% 15%,#3d261f 0%,#1a100d 100%)}
+.top{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:5}
+.brand{font-weight:900;font-size:18px;letter-spacing:.03em;color:#fff3dc}
+.brand span{color:var(--gold,#f7c65c)}
+.hud-r{display:flex;gap:6px;align-items:center}
+.pill{padding:4px 10px;border-radius:999px;background:rgba(32,20,16,.85);border:1px solid rgba(247,198,92,.4);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill.sc{color:#9cf2bd}
+.pill.tm{color:#ffe08a}
+.btn-mute{padding:4px 9px;border-radius:999px;background:rgba(32,20,16,.85);border:1px solid rgba(247,198,92,.35);color:#fff;font-size:12px;cursor:pointer}
+.stage{position:relative;flex:1;min-height:0;width:100%;max-width:420px;display:flex;align-items:center;justify-content:center;padding:6px 0}
+canvas{height:100%;max-height:540px;aspect-ratio:360/480;max-width:100%;border-radius:22px;border:3px solid rgba(247,198,92,.6);background:linear-gradient(180deg,rgba(255,246,232,.14),rgba(255,241,220,.22));box-shadow:0 16px 40px rgba(0,0,0,.5);touch-action:none;cursor:pointer}
+.hand-cue{position:absolute;top:24%;left:50%;transform:translateX(-50%);pointer-events:none;font-size:28px;animation:handBob 1.05s ease-in-out infinite;text-shadow:0 4px 12px rgba(0,0,0,.6);z-index:6}
+@keyframes handBob{0%,100%{transform:translate(-50%,0) scale(1)}50%{transform:translate(-50%,12px) scale(1.12)}}
+.cta-bar{width:100%;max-width:420px;z-index:5}
+.cta-btn{width:100%;padding:13px 16px;border-radius:14px;border:2px solid #ffe49c;background:linear-gradient(135deg,var(--accent,#e35d70),#b52e43);color:#fff;font-size:15px;font-weight:800;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 22px rgba(227,93,112,.45)}
+.end-card{position:fixed;inset:0;z-index:20;background:rgba(16,9,7,.84);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.end-card.open{display:flex}
+.end-box{width:min(360px,100%);background:#261814;border:2px solid #f7c65c;border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.end-box h2{font-size:26px;color:#fff4df;margin-bottom:6px}
+.end-score{font-size:52px;font-weight:900;color:#9cf2bd;margin:6px 0}
+.end-sub{font-size:13px;color:#d8c4b0;margin-bottom:18px}
+.retry-link{margin-top:10px;background:none;border:none;color:#f7c65c;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand" id="brandEl">BOBA <span>DROP!</span></div>
+    <div class="hud-r">
+      <div class="pill sc" id="scoreEl">0</div>
+      <div class="pill tm" id="timerEl">25s</div>
+      <button class="btn-mute" id="muteBtn" aria-label="Toggle Sound">🔊</button>
+    </div>
+  </header>
+  <main class="stage">
+    <canvas id="cv" width="360" height="480"></canvas>
+    <div class="hand-cue" id="handCue">👆</div>
+  </main>
+  <footer class="cta-bar">
+    <button class="cta-btn" id="mainCta">PLAY FULL GAME FREE →</button>
+  </footer>
+</div>
+
+<div class="end-card" id="endCard">
+  <div class="end-box">
+    <div style="font-size:11px;font-weight:800;color:#f7c65c;letter-spacing:.1em">SWEET MERGE RUN!</div>
+    <h2 id="endBrand">BOBA DROP!</h2>
+    <div class="end-score" id="endScore">0</div>
+    <div class="end-sub" id="endSub">Unlock all 10 Café Treats &amp; Giant Miu Latte!</div>
+    <button class="cta-btn" id="endCta">PLAY FULL GAME FREE →</button>
+    <button class="retry-link" id="retryBtn">Play Again</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var T = window.BRAND_THEME || {};
+  document.documentElement.style.setProperty('--accent', T.accentColor || '#e35d70');
+  document.documentElement.style.setProperty('--gold', T.goldColor || '#f7c65c');
+  document.getElementById('brandEl').textContent = T.brandName || 'BOBA DROP!';
+  document.getElementById('endBrand').textContent = T.brandName || 'BOBA DROP!';
+  document.getElementById('mainCta').textContent = (T.ctaText || 'PLAY FULL GAME FREE') + ' →';
+  document.getElementById('endCta').textContent = (T.ctaText || 'PLAY FULL GAME FREE') + ' →';
+
+  // Unified Multi-Network CTA Handler (Meta, AppLovin/Unity MRAID 2.0-3.0, Google ExitApi, Preview Fallback)
+  window.__AD_CTA_COUNT__ = 0;
+  function fireCTA() {
+    window.__AD_CTA_COUNT__ += 1;
+    var url = T.ctaUrl || 'https://trungledang.github.io/boba-drop/';
+    try {
+      if (typeof FbPlayableAd !== 'undefined' && FbPlayableAd.onCTAClick) { FbPlayableAd.onCTAClick(); return; }
+      if (typeof mraid !== 'undefined' && mraid.open) { mraid.open(url); return; }
+      if (typeof ExitApi !== 'undefined' && ExitApi.exit) { ExitApi.exit(); return; }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'playable_cta', url: url }, '*');
+      }
+      window.open(url, '_blank', 'noopener');
+    } catch(e) {}
+  }
+  document.getElementById('mainCta').addEventListener('click', fireCTA);
+  document.getElementById('endCta').addEventListener('click', fireCTA);
+
+  var TIERS = [
+    { r: 16, col: '#4a2e22', rim: '#26150e', pts: 10 },
+    { r: 22, col: '#f7d9df', rim: '#c78c98', pts: 25 },
+    { r: 29, col: '#f5a8c0', rim: '#b85b7a', pts: 50 },
+    { r: 36, col: '#76c478', rim: '#38753a', pts: 100 },
+    { r: 44, col: '#f6c44e', rim: '#ad7218', pts: 200 },
+    { r: 53, col: '#b898e8', rim: '#6b4ba1', pts: 400 },
+    { r: 64, col: '#ffae34', rim: '#b5610a', pts: 800 }
+  ];
+
+  var W = 360, H = 480;
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var balls = [], pops = [], score = 0, merges = 0;
+  var aimX = W / 2, curTier = 0, canDropAt = 0, nextId = 1;
+  var started = false, paused = false, ended = false;
+  var timeLeft = Number(T.durationSec || 25);
+  var actx = null, muted = false;
+
+  // Silent until first user gesture (mandatory ad-network rule)
+  function beep(freq, dur) {
+    if (muted || !started) return;
+    try {
+      if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+      if (!actx) return;
+      if (actx.state === 'suspended') actx.resume();
+      var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+    } catch(e) {}
+  }
+
+  function seedEarlyWin() {
+    // Pre-place 2 matching Pearls + 1 Lychee so first touch creates an instant juicy merge!
+    balls = [
+      { id: nextId++, tier: 0, x: W / 2, y: H - 22, vx: 0, vy: 0, sc: 1 },
+      { id: nextId++, tier: 1, x: W / 2 - 48, y: H - 28, vx: 0, vy: 0, sc: 1 },
+      { id: nextId++, tier: 2, x: W / 2 + 52, y: H - 35, vx: 0, vy: 0, sc: 1 }
+    ];
+    curTier = 0;
+  }
+
+  function drawBall(x, y, ti, sc) {
+    var tr = TIERS[ti], r = tr.r * (sc || 1);
+    ctx.save(); ctx.translate(x, y);
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = tr.col; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = tr.rim; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.beginPath(); ctx.ellipse(-r*.32, -r*.32, r*.22, r*.13, -0.6, 0, Math.PI*2); ctx.fill();
+    var eo = r*.28, er = Math.max(2, r*.09);
+    ctx.fillStyle = ti === 0 ? '#fff2dc' : '#2a1810';
+    ctx.beginPath(); ctx.arc(-eo, -r*.04, er, 0, Math.PI*2); ctx.arc(eo, -r*.04, er, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(0, r*.08, r*.14, .15*Math.PI, .85*Math.PI); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drop(x) {
+    if (ended || paused) return;
+    var now = performance.now();
+    if (now < canDropAt) return;
+    if (!started) {
+      started = true;
+      document.getElementById('handCue').style.display = 'none';
+    }
+    var r = TIERS[curTier].r;
+    balls.push({ id: nextId++, tier: curTier, x: Math.max(r+6, Math.min(W-r-6, x)), y: 42, vx: 0, vy: 50, sc: 1 });
+    beep(310, 0.07);
+    curTier = Math.floor(Math.random() * 3);
+    canDropAt = now + 260;
+  }
+
+  function step(dt) {
+    for (var s = 0; s < 5; s++) {
+      var sdt = dt / 5;
+      for (var i = 0; i < balls.length; i++) {
+        var b = balls[i], r = TIERS[b.tier].r;
+        b.vy += 860 * sdt; b.x += b.vx * sdt; b.y += b.vy * sdt;
+        if (b.x - r < 4) { b.x = r + 4; b.vx = Math.abs(b.vx) * 0.35; }
+        if (b.x + r > W - 4) { b.x = W - r - 4; b.vx = -Math.abs(b.vx) * 0.35; }
+        if (b.y + r > H - 4) { b.y = H - r - 4; b.vy = -Math.abs(b.vy) * 0.2; b.vx *= 0.88; }
+      }
+      var rm = {}, add = [];
+      for (var i = 0; i < balls.length; i++) {
+        var a = balls[i]; if (rm[a.id]) continue;
+        for (var j = i + 1; j < balls.length; j++) {
+          var b = balls[j]; if (rm[b.id]) continue;
+          var ra = TIERS[a.tier].r, rb = TIERS[b.tier].r, dx = b.x - a.x, dy = b.y - a.y;
+          var d2 = dx*dx + dy*dy, md = ra + rb;
+          if (d2 < md*md) {
+            if (a.tier === b.tier && a.tier < TIERS.length - 1) {
+              rm[a.id] = 1; rm[b.id] = 1;
+              var nt = a.tier + 1, mx = (a.x + b.x)/2, my = (a.y + b.y)/2;
+              add.push({ id: nextId++, tier: nt, x: mx, y: my, vx: 0, vy: -70, sc: 1.3 });
+              merges += 1; score += TIERS[nt].pts;
+              document.getElementById('scoreEl').textContent = String(score);
+              pops.push({ x: mx, y: my, txt: '+' + TIERS[nt].pts, life: 1 });
+              beep(440 + nt * 110, 0.18);
+              break;
+            }
+            var dist = Math.sqrt(d2) || 0.01, nx = dx/dist, ny = dy/dist, ov = (md - dist) * 0.5;
+            a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+            var vn = (b.vx - a.vx)*nx + (b.vy - a.vy)*ny;
+            if (vn < 0) { var imp = -0.6 * vn; a.vx -= imp*nx; a.vy -= imp*ny; b.vx += imp*nx; b.vy += imp*ny; }
+          }
+        }
+      }
+      if (add.length) balls = balls.filter(function(x){ return !rm[x.id]; }).concat(add);
+    }
+    for (var i = 0; i < balls.length; i++) balls[i].sc += (1 - balls[i].sc) * Math.min(1, dt * 12);
+  }
+
+  function showEnd() {
+    ended = true;
+    document.getElementById('endScore').textContent = String(score);
+    document.getElementById('endCard').classList.add('open');
+  }
+
+  function restart() {
+    ended = false; started = false; score = 0; merges = 0; pops = [];
+    timeLeft = Number(T.durationSec || 25);
+    document.getElementById('scoreEl').textContent = '0';
+    document.getElementById('timerEl').textContent = Math.ceil(timeLeft) + 's';
+    document.getElementById('handCue').style.display = 'block';
+    document.getElementById('endCard').classList.remove('open');
+    seedEarlyWin();
+  }
+
+  var last = performance.now();
+  function loop(now) {
+    var dt = Math.min(0.033, (now - last) / 1000); last = now;
+    if (!paused && !ended) {
+      if (started) {
+        timeLeft -= dt;
+        document.getElementById('timerEl').textContent = Math.max(0, Math.ceil(timeLeft)) + 's';
+        if (timeLeft <= 0) showEnd();
+      }
+      step(dt);
+    }
+    ctx.clearRect(0, 0, W, H);
+    if (!ended) {
+      var cx = Math.max(20, Math.min(W - 20, aimX));
+      ctx.strokeStyle = 'rgba(255,240,210,.25)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, 42); ctx.lineTo(cx, H - 6); ctx.stroke();
+      drawBall(cx, 42, curTier, 1);
+    }
+    for (var i = 0; i < balls.length; i++) drawBall(balls[i].x, balls[i].y, balls[i].tier, balls[i].sc);
+    for (var i = pops.length - 1; i >= 0; i--) {
+      var p = pops[i]; p.y -= 44 * dt; p.life -= dt * 1.5;
+      if (p.life <= 0) { pops.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life; ctx.fillStyle = '#ffe899'; ctx.font = '800 18px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText(p.txt, p.x, p.y); ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function toX(e) {
+    var r = cv.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX;
+    return ((cx - r.left) / r.width) * W;
+  }
+  cv.addEventListener('pointermove', function(e){ aimX = toX(e); });
+  cv.addEventListener('pointerdown', function(e){ aimX = toX(e); drop(aimX); });
+  document.getElementById('retryBtn').addEventListener('click', restart);
+  document.getElementById('muteBtn').addEventListener('click', function(){
+    muted = !muted; this.textContent = muted ? '🔇' : '🔊';
+  });
+
+  // Pause audio & loop on blur / hide (mandatory ad-network rule)
+  document.addEventListener('visibilitychange', function(){
+    paused = document.hidden;
+    if (paused && actx && actx.state === 'running') actx.suspend();
+  });
+  window.addEventListener('blur', function(){ paused = true; });
+  window.addEventListener('focus', function(){ paused = false; });
+
+  window.__PLAYABLE__ = {
+    dropCenter: function(){ canDropAt = 0; drop(W / 2); },
+    getState: function(){ return { score: score, merges: merges, started: started, ctaCount: window.__AD_CTA_COUNT__ }; },
+    applyTheme: function(name, accent) {
+      document.getElementById('brandEl').textContent = name;
+      document.getElementById('endBrand').textContent = name;
+      document.documentElement.style.setProperty('--accent', accent);
+    }
+  };
+
+  seedEarlyWin();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

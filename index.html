@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indie Craft Studio · Interactive Vietnamese Culture, 3D &amp; Arcade</title>
+<meta name="description" content="Independent creative venture studio crafting interactive Vietnamese lacquer art, cozy 3D WebGL worlds, street-cart arcade games & Blender PBR 3D assets.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Indie Craft Studio · Interactive Culture, 3D & Arcade">
+<meta property="og:description" content="Play Mộc Bản 2027, Tiny Rooftop 3D, Bánh Mì Rush! and inspect our live Blender 4.3 Vietnamese Craft 3D .GLB gallery.">
+<meta property="og:url" content="https://trungledang.github.io/indie-craft-studio/">
+<meta property="og:image" content="https://trungledang.github.io/indie-craft-studio/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://trungledang.github.io/indie-craft-studio/og-cover.png">
+<script src="./checkout-config.js"></script>
+<style>
+@font-face { font-family: 'Lora'; src: url('./fonts/Lora.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Lora'; src: url('./fonts/Lora-Italic.ttf') format('truetype'); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'BeVietnam'; src: url('./fonts/BeVietnamPro-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BeVietnam'; src: url('./fonts/BeVietnamPro-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'BeVietnam'; src: url('./fonts/BeVietnamPro-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+
+:root {
+  --bg: #130f0d;
+  --surface: #1c1613;
+  --border: rgba(214, 167, 76, 0.22);
+  --ink: #f5ede0;
+  --muted: #b9ac9b;
+  --gold: #d6a74c;
+  --cinnabar: #c93b27;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'BeVietnam', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(19, 15, 13, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; gap: 12px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Lora', Georgia, serif; font-size: 19px; font-weight: 700; color: #fff4e0;
+}
+.brand-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--cinnabar); box-shadow: 0 0 12px rgba(201,59,39,0.75);
+}
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.pill-btn {
+  padding: 7px 13px; border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600;
+  cursor: pointer;
+}
+.pill-btn:hover { border-color: var(--gold); background: rgba(214,167,76,0.12); }
+.pill-btn.primary {
+  background: linear-gradient(135deg, #c93b27, #9e2418);
+  border-color: rgba(244, 198, 106, 0.45);
+  color: #fff8ec;
+}
+
+/* Hero */
+.hero { padding: 54px 0 36px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.12; font-weight: 700; color: #fff6e6;
+  max-width: 780px; margin-bottom: 14px;
+}
+.hero p {
+  font-size: 15.5px; color: var(--muted); max-width: 660px;
+}
+
+/* Venture Grid */
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin: 28px 0 18px;
+}
+.section-head h2 {
+  font-family: 'Lora', Georgia, serif; font-size: 24px; color: #fff3de;
+}
+.section-head span { font-size: 12.5px; color: var(--gold); font-weight: 600; }
+
+.grid-3 {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(214,167,76,0.65); }
+.card-thumb {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+  background: #231c18;
+}
+.card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.card-tag {
+  font-size: 11px; font-weight: 600; color: var(--gold);
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px;
+}
+.card-title { font-family: 'Lora', Georgia, serif; font-size: 20px; margin-bottom: 7px; color: #fff6e8; }
+.card-desc { font-size: 13.5px; color: var(--muted); flex: 1; margin-bottom: 16px; }
+.card-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 14px; border-radius: 10px;
+  background: rgba(214, 167, 76, 0.14);
+  border: 1px solid rgba(214, 167, 76, 0.38);
+  color: #ffe8b8; font-size: 13px; font-weight: 600;
+}
+.card-cta:hover { background: rgba(214, 167, 76, 0.26); }
+
+/* Blender 3D Gallery */
+.gallery-section {
+  margin: 46px 0 56px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid; grid-template-columns: 1.35fr 1fr;
+}
+#viewerCanvasWrap {
+  position: relative;
+  min-height: 410px;
+  background: #161210;
+  cursor: grab;
+}
+#viewerCanvasWrap:active { cursor: grabbing; }
+.viewer-badge {
+  position: absolute; top: 14px; left: 14px; z-index: 5;
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(19, 15, 13, 0.78);
+  border: 1px solid var(--border);
+  font-size: 11.5px; font-weight: 600; color: #f4d694;
+}
+.viewer-controls {
+  position: absolute; bottom: 14px; left: 14px; z-index: 5;
+  display: flex; gap: 6px;
+}
+.mini-btn {
+  padding: 5px 10px; border-radius: 8px;
+  background: rgba(19, 15, 13, 0.82);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #e6dac8; font-family: inherit; font-size: 11.5px; font-weight: 600;
+  cursor: pointer;
+}
+.mini-btn.active { border-color: var(--gold); color: #ffe7b2; }
+
+.gallery-panel {
+  padding: 24px 24px 26px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-left: 1px solid var(--border);
+}
+.model-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 18px; }
+.model-tab {
+  padding: 9px 10px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: #dfd3c2; font-family: inherit; font-size: 12.5px; font-weight: 600;
+  text-align: left; cursor: pointer;
+}
+.model-tab.active {
+  background: rgba(214, 167, 76, 0.18);
+  border-color: var(--gold); color: #fff6e6;
+}
+.gallery-meta h3 { font-family: 'Lora', Georgia, serif; font-size: 22px; color: #fff4e0; margin-bottom: 6px; }
+.gallery-meta p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+.spec-list {
+  font-size: 12px; color: #cbbba6;
+  background: rgba(0,0,0,0.24); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px;
+}
+.btn-pack {
+  width: 100%; padding: 12px 16px; border-radius: 12px;
+  border: 1px solid rgba(244, 198, 106, 0.55);
+  background: linear-gradient(135deg, #c93b27, #972216);
+  color: #fff9ef; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.btn-pack:hover { filter: brightness(1.08); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 40px;
+  font-size: 12.5px; color: var(--muted);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+
+/* Support / VietQR Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(12, 9, 8, 0.78);
+  backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: min(440px, 100%);
+  background: #1d1613;
+  border: 1px solid rgba(214, 167, 76, 0.45);
+  border-radius: 18px;
+  padding: 22px; text-align: center;
+}
+.modal-box h3 { font-family: 'Lora', Georgia, serif; font-size: 21px; color: #fff2d8; margin-bottom: 8px; }
+.modal-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+#vietqrBox img { width: 220px; border-radius: 12px; margin: 6px auto 12px; display: block; background: #fff; padding: 6px; }
+.modal-note { font-size: 12px; color: var(--gold); min-height: 18px; margin-top: 10px; }
+
+@media (max-width: 860px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .gallery-section { grid-template-columns: 1fr; }
+  .gallery-panel { border-left: none; border-top: 1px solid var(--border); }
+  #viewerCanvasWrap { min-height: 320px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="brand-dot"></span><span>Indie Craft Studio</span></div>
+    <div class="nav-actions">
+      <a class="pill-btn" href="./b2b.html">B2B / Playable Ads</a>
+      <button class="pill-btn" id="btnLang">VI / EN</button>
+      <button class="pill-btn primary" id="btnOpenSupport">☕ Support / Pack</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow" id="heroEyebrow">INDEPENDENT CREATIVE VENTURE STUDIO · VIETNAM</div>
+    <h1 id="heroTitle">Interactive Vietnamese Culture, 3D WebGL &amp; Arcade.</h1>
+    <p id="heroDesc">Each release is a self-contained world — from 2027 Vietnamese lacquer fortune art and a rainy 3D Hanoi rooftop to a 60-second Bánh Mì street-cart arcade, pentatonic beat synth &amp; Blender 4.3 PBR 3D assets.</p>
+  </section>
+
+  <div class="section-head">
+    <h2 id="secLive">8 Live Interactive Releases</h2>
+    <span>LIVE · FREE ON WEB</span>
+  </div>
+
+  <section class="grid-3">
+    <article class="card">
+      <img class="card-thumb" src="./thumbs/launchstage.webp" alt="LaunchStage Studio WebCodecs MP4 Video Studio">
+      <div class="card-body">
+        <div class="card-tag">FLAGSHIP · WebCodecs .MP4 Studio</div>
+        <h3 class="card-title">LaunchStage · 3D Launch Video Studio</h3>
+        <p class="card-desc" id="descLaunchstage">Browser-native 3D launch video, Screen-Studio auto-zoom &amp; fluted-glass motion studio. Exports real hardware H.264 .MP4 locally (Free 720p · $19 Lifetime 4K Pro vs $29/mo SaaS).</p>
+        <a class="card-cta" href="https://trungledang.github.io/launchstage-studio/" target="_blank" rel="noopener">Open Video Studio →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-thumb" src="./thumbs/mocban.webp" alt="Mộc Bản Studio 2027">
+      <div class="card-body">
+        <div class="card-tag">Cultural Oracle · Print Suite</div>
+        <h3 class="card-title">Mộc Bản · 2027 Lunar Oracle</h3>
+        <p class="card-desc" id="descMocban">Interactive Vietnamese lacquer fortune oracle for Year of the Fire Goat (2027), 18 original literary fortunes, 9:16 Story Cards &amp; 300-DPI gold-foil red envelope print suite.</p>
+        <a class="card-cta" href="https://trungledang.github.io/mocban-2027/" target="_blank" rel="noopener">Open Lacquer Oracle →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-thumb" src="./thumbs/rooftop.webp" alt="Tiny Rooftop 3D">
+      <div class="card-body">
+        <div class="card-tag">Three.js WebGL · Cozy Sandbox</div>
+        <h3 class="card-title">Tiny Rooftop 3D</h3>
+        <p class="card-desc" id="descRooftop">Real-time 3D Hanoi rooftop diorama with 3 sky moods (Afternoon / Sunset / Rainy Night), lo-fi Rhodes radio, wooden fish, focus timer &amp; calico cat Miu.</p>
+        <a class="card-cta" href="https://trungledang.github.io/tiny-rooftop-3d/" target="_blank" rel="noopener">Visit Tiny Rooftop 3D →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-thumb" src="./thumbs/banhmi.webp" alt="Bánh Mì Rush!">
+      <div class="card-body">
+        <div class="card-tag">60s Arcade · EN / VI / ZH</div>
+        <h3 class="card-title">Bánh Mì Rush!</h3>
+        <p class="card-desc" id="descBanhmi">60-second Vietnamese street-cart cooking arcade: stack fillings fast, dodge “NO CILANTRO!” traps, climb the live Cloudflare Top 10 leaderboard, serve VIP cat Miu &amp; print a thermal receipt.</p>
+        <a class="card-cta" href="https://trungledang.github.io/banh-mi-rush/" target="_blank" rel="noopener">Play 60s Arcade →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-thumb" src="./thumbs/lucgiac.webp" alt="Lục Giác Pentatonic Sequencer">
+      <div class="card-body">
+        <div class="card-tag">Web Audio Instrument · .WAV Export</div>
+        <h3 class="card-title">Lục Giác · Pentatonic Synth</h3>
+        <p class="card-desc" id="descLucgiac">Vietnamese pentatonic &amp; lo-fi beat machine (Đàn Tranh, Bamboo Flute, T'rưng, Woodblock &amp; Rain) — impossible to play out of key, exports 44.1kHz .WAV loops &amp; 1080×1080 vinyl covers.</p>
+        <a class="card-cta" href="https://trungledang.github.io/luc-giac-synth/" target="_blank" rel="noopener">Play Pentatonic Synth →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-thumb" src="./thumbs/boba.webp" alt="Boba Drop! Cozy Café Physics Merge">
+      <div class="card-body">
+        <div class="card-tag">Physics Merge · Live Leaderboard</div>
+        <h3 class="card-title">Boba Drop! · Café Physics Merge</h3>
+        <p class="card-desc" id="descBoba">Drop &amp; merge 10 kawaii Asian café treats — Tapioca Pearls, Mochi, Matcha Macarons, Egg Tarts &amp; Taiyaki — to unlock the Giant Miu Calico Latte Cup!</p>
+        <a class="card-cta" href="https://trungledang.github.io/boba-drop/" target="_blank" rel="noopener">Play Boba Drop! →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-thumb" src="./thumbs/chromaforge.webp" alt="ChromaForge Studio GLSL Shader and 4K Wallpaper Foundry">
+      <div class="card-body">
+        <div class="card-tag">WebGL GLSL · 4K Shader Studio</div>
+        <h3 class="card-title">ChromaForge · 4K Shader Studio</h3>
+        <p class="card-desc" id="descChroma">Real-time GPU fragment shaders (Obsidian Silk, Fluted Solar Prism Glass, Komorebi Plaster &amp; Aurora) with 1-click 3840×2160 4K PNG export, 5s WebM loops &amp; 3KB Vanilla WebGL hero embeds.</p>
+        <a class="card-cta" href="https://trungledang.github.io/chromaforge-studio/" target="_blank" rel="noopener">Launch Shader Studio →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-thumb" src="./thumbs/shotcraft.webp" alt="ShotCraft Studio Launch Screenshot and Device Mockup Tool">
+      <div class="card-body">
+        <div class="card-tag">Creator Utility · Zero Watermarks</div>
+        <h3 class="card-title">ShotCraft · Launch Mockup Studio</h3>
+        <p class="card-desc" id="descShotcraft">Paste any screenshot (Ctrl+V) or code snippet into macOS, Browser, iPhone 16 Pro &amp; Editorial frames over real-time GPU GLSL backdrops. Free 4K PNG export.</p>
+        <a class="card-cta" href="https://trungledang.github.io/shotcraft-studio/" target="_blank" rel="noopener">Open ShotCraft Studio →</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-head" style="margin-top:44px;">
+    <h2 id="sec3d">Cozy Hanoi Street &amp; Café 3D Pack (20× .GLB + 4× .STL)</h2>
+    <span>THREE.JS GLTFLOADER · $9 USD · CC0 COMMERCIAL</span>
+  </div>
+
+  <section class="gallery-section">
+    <div id="viewerCanvasWrap">
+      <div class="viewer-badge" id="viewerStatus">Loading .glb...</div>
+      <div class="viewer-controls">
+        <button class="mini-btn active" id="btnAutoSpin">↻ Auto-Spin</button>
+        <button class="mini-btn" id="btnWireframe">◇ Wireframe</button>
+      </div>
+    </div>
+
+    <div class="gallery-panel">
+      <div>
+        <div class="card-tag">LIVE 3D PREVIEW · 8 OF 20 ASSETS</div>
+        <div class="model-tabs">
+          <button class="model-tab active" data-model="bat-trang-teapot">🫖 Bát Tràng Teapot</button>
+          <button class="model-tab" data-model="ca-phe-phin-glass">☕ Cà Phê Phin</button>
+          <button class="model-tab" data-model="pho-bowl-set">🍜 Phở Bowl Set</button>
+          <button class="model-tab" data-model="boba-milk-tea-cup">🧋 Boba Milk Tea</button>
+          <button class="model-tab" data-model="hoi-an-lantern-round">🏮 Hội An Lantern</button>
+          <button class="model-tab" data-model="red-plastic-stool">🪑 Red Street Stool</button>
+          <button class="model-tab" data-model="calico-cat-miu-figurine">🐱 Miu Calico Cat</button>
+          <button class="model-tab" data-model="hex-incense-holder">🪷 Sculta Incense (.STL)</button>
+        </div>
+        <div class="gallery-meta">
+          <h3 id="modelTitle">Bát Tràng Celadon Teapot</h3>
+          <p id="modelDesc">Celadon glaze with gold-leaf rims &amp; lotus teacup on rosewood tray — Blender 4.3.2 PBR.</p>
+        </div>
+        <div class="spec-list">
+          • <strong>20× glTF 2.0 (<code>.glb</code>)</strong> — 16 Blender 4.3 PBR props + 4 Sculta CAD models (Three.js, Godot, Unity, Unreal, Blender).<br>
+          • <strong>4× Watertight <code>.stl</code></strong> — ready for 3D printing (coaster, incense holder, menu stand, chopstick rest).<br>
+          • <strong>CC0 Commercial License</strong> — royalty-free for indie &amp; commercial games.
+        </div>
+      </div>
+      <button class="btn-pack" id="btnGetPack">📦 Get Full 20-Asset Pack ($9 USD · CC0)</button>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <a class="pill-btn" href="./samples/bat-trang-teapot.glb" download style="flex:1;text-align:center;font-size:11.5px;">⬇ Free .GLB Sample</a>
+        <a class="pill-btn" href="./samples/celadon-tea-coaster.stl" download style="flex:1;text-align:center;font-size:11.5px;">⬇ Free .STL Sample</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin: -30px 0 54px;">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.06em;">FULL 20-ASSET VISUAL CONTACT SHEET (ALL INCLUDED IN ZIP)</span>
+        <span style="font-size:12px;color:var(--muted);">Instant download via Polar.sh ($9) or VietQR (219.000đ)</span>
+      </div>
+      <img loading="lazy" src="./thumbs/hanoi-pack-sheet.webp" alt="Cozy Hanoi Street and Cafe 3D Pack 20-Asset Contact Sheet" style="width:100%;border-radius:12px;display:block;border:1px solid rgba(255,255,255,0.08);">
+    </div>
+  </section>
+
+  <div class="section-head" style="margin-top:10px;">
+    <h2 id="secAudio">Hanoi Rain &amp; Bamboo Lo-Fi Audio Pack (20× .WAV)</h2>
+    <span>44.1KHZ STEREO · $9 USD · CC0 COMMERCIAL</span>
+  </div>
+
+  <section id="audioPackSection" style="margin: 0 0 56px; background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; display:grid; grid-template-columns:1.15fr 1fr;">
+    <div style="padding:18px; display:flex; align-items:center; justify-content:center; background:#121817;">
+      <img src="./thumbs/hanoi-audio-cover.webp" alt="Hanoi Rain and Bamboo Lo-Fi Audio Pack Cover" style="width:100%; border-radius:12px; display:block; border:1px solid rgba(56,217,169,0.22);">
+    </div>
+    <div style="padding:22px 24px; display:flex; flex-direction:column; justify-content:space-between; border-left:1px solid var(--border);">
+      <div>
+        <div class="card-tag" style="color:#38d9a9;">10 SEAMLESS LOOPS + 10 COZY GAME FOLEY STEMS</div>
+        <h3 style="font-family:'Lora',Georgia,serif; font-size:21px; color:#fff4e0; margin-bottom:8px;">Listen Live Before Buying</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">100% original procedural DSP audio — Tin-Roof Rain, Sáo Mèo bamboo reed flute, Đàn Tranh, Lo-Fi Rhodes &amp; cozy foley. Zero copyright claims, ready for games, streams &amp; lo-fi radio.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+          <button class="model-tab audio-sample-btn" data-src="./audio/preview-rain.wav">▶ 🌧️ Tin-Roof Rain</button>
+          <button class="model-tab audio-sample-btn" data-src="./audio/preview-saomeo.wav">▶ 🌾 Sáo Mèo Mist</button>
+          <button class="model-tab audio-sample-btn" data-src="./audio/preview-rhodes.wav">▶ 🎹 Rhodes Chords</button>
+          <button class="model-tab audio-sample-btn" data-src="./audio/preview-dantranh.wav">▶ 🎵 Đàn Tranh Sunset</button>
+        </div>
+        <audio id="hubAudioPlayer" preload="none" style="width:100%; height:34px; margin-bottom:14px;" controls></audio>
+      </div>
+      <button class="btn-pack" id="btnBuyAudioPack" style="background:linear-gradient(135deg,#1d8a6b,#13614c); border-color:rgba(56,217,169,0.55);">🎵 Get 20× .WAV Audio Pack ($9 USD · CC0)</button>
+    </div>
+  </section>
+
+  <section style="margin:-34px 0 54px; background:linear-gradient(135deg, rgba(214,167,76,0.14), rgba(201,59,39,0.12)); border:1px solid rgba(214,167,76,0.45); border-radius:18px; padding:18px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:4px;">BEST VALUE CREATOR BUNDLE · SAVE $3</div>
+      <div style="font-family:'Lora',Georgia,serif;font-size:20px;color:#fff5e2;font-weight:700;">Hanoi Cozy Creator Mega-Bundle (20× 3D + 20× Stereo .WAV)</div>
+      <div style="font-size:13px;color:var(--muted);">All 20 PBR .GLB props + 4 watertight .STL prints + 20 mastered 44.1kHz .WAV loops &amp; foley · CC0 Commercial License.</div>
+    </div>
+    <button class="btn-pack" id="btnBuyMega" style="width:auto;padding:12px 22px;white-space:nowrap;">✨ Get Both Packs — $15 USD</button>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Indie Craft Studio · AI-Company Founder Portfolio</span>
+  <span>Built with Three.js, Blender 4.3.2 &amp; Web Audio</span>
+</footer>
+
+<div class="modal-backdrop" id="supportModal">
+  <div class="modal-box">
+    <h3>📦 Instant Commercial Download</h3>
+    <p id="modalProd">Cozy Hanoi Street &amp; Café 3D Pack — 20× .GLB + 4× .STL ($9 USD · CC0)</p>
+    <div style="text-align:left;font-size:12px;color:#d6cbbd;background:rgba(255,255,255,0.04);border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.55;">
+      • <strong>Instant ZIP delivery</strong> via Polar.sh (Card / Apple Pay / Google Pay)<br>
+      • <strong>20× glTF 2.0 (.GLB)</strong> + <strong>4× watertight .STL</strong> (verified in Three.js &amp; Blender 4.3)<br>
+      • <strong>CC0 Commercial License</strong> — zero royalties for indie &amp; studio projects
+    </div>
+    <button class="btn-pack" id="btnPolarGo">Buy 20-Asset 3D Pack — $9 USD</button>
+    <button class="btn-pack" id="btnModalMega" style="margin-top:8px;background:linear-gradient(135deg,#d6a74c,#9c6b1f);color:#18120a;border-color:rgba(255,232,184,0.65);">✨ Upgrade: 3D + 20× .WAV Mega-Bundle — $15 (Save $3)</button>
+    <details id="hubQrDetails" style="margin:12px 0 10px;text-align:center;">
+      <summary style="cursor:pointer;font-size:12px;color:#d6a74c;font-weight:600;">🇻🇳 In Vietnam? Pay via VietQR Bank Transfer</summary>
+      <div id="vietqrBox" style="margin-top:8px;"></div>
+    </details>
+    <div style="margin-top:8px;">
+      <button class="pill-btn" id="btnCloseSupport" style="width:100%;">Close</button>
+    </div>
+    <div class="modal-note" id="modalNote"></div>
+  </div>
+</div>
+
+<script>
+window.__STUDIO_LANG__ = (new URLSearchParams(location.search).get('lang') === 'vi' ? 'vi' : 'en');
+(function() {
+  const modal = document.getElementById('supportModal');
+  const note = document.getElementById('modalNote');
+  const qrBox = document.getElementById('vietqrBox');
+
+  function openSupport() {
+    const cfg = window.STUDIO_CHECKOUT || {};
+    document.getElementById('modalProd').textContent = cfg.product || 'VN Craft 3D Mini-Pack';
+    note.textContent = '';
+    qrBox.innerHTML = '';
+    if (window.STUDIO_BUILD_VIETQR_URL) {
+      const qrUrl = window.STUDIO_BUILD_VIETQR_URL(cfg);
+      if (qrUrl) {
+        qrBox.innerHTML = `<img src="${qrUrl}" alt="VietQR Payment"><div style="font-size:11.5px;color:#cbbba6;margin-bottom:10px;">Quét mã VietQR chuyển khoản nhanh (VNĐ)</div>`;
+      }
+    }
+    modal.classList.add('open');
+  }
+
+  document.getElementById('btnOpenSupport').addEventListener('click', openSupport);
+  document.getElementById('btnGetPack').addEventListener('click', openSupport);
+  const audioEl = document.getElementById('hubAudioPlayer');
+  document.querySelectorAll('.audio-sample-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.audio-sample-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (audioEl) {
+        audioEl.src = btn.dataset.src;
+        audioEl.play().catch(() => {});
+      }
+    });
+  });
+  const btnBuyAudio = document.getElementById('btnBuyAudioPack');
+  if (btnBuyAudio) {
+    btnBuyAudio.addEventListener('click', () => {
+      const cfg = window.STUDIO_CHECKOUT || {};
+      const url = cfg.audioPolarUrl || cfg.polarUrl;
+      if (url) window.open(url, '_blank', 'noopener');
+    });
+  }
+  ['btnBuyMega', 'btnModalMega'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => {
+      const cfg = window.STUDIO_CHECKOUT || {};
+      const url = cfg.megaPolarUrl || cfg.polarUrl;
+      if (url) window.open(url, '_blank', 'noopener');
+    });
+  });
+  document.getElementById('btnCloseSupport').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('btnPolarGo').addEventListener('click', () => {
+    const cfg = window.STUDIO_CHECKOUT || {};
+    const url = cfg.polarUrl || cfg.itchUrl;
+    if (url) window.open(url, '_blank', 'noopener');
+    else note.textContent = window.__STUDIO_LANG__ === 'vi' ? (cfg.noteVi || 'Đang nối cổng thanh toán.') : (cfg.noteEn || 'Checkout link pending.');
+  });
+
+  document.getElementById('btnLang').addEventListener('click', () => {
+    window.__STUDIO_LANG__ = window.__STUDIO_LANG__ === 'vi' ? 'en' : 'vi';
+    const en = window.__STUDIO_LANG__ === 'en';
+    document.getElementById('heroTitle').textContent = en
+      ? 'Interactive Vietnamese Culture, 3D WebGL & Arcade.'
+      : 'Trải nghiệm tương tác, 3D WebGL & văn hóa đường phố Việt Nam.';
+    document.getElementById('heroDesc').textContent = en
+      ? 'Each release is a self-contained world — from 2027 Vietnamese lacquer fortune art and a rainy 3D Hanoi rooftop to a 60-second Bánh Mì street-cart arcade and Blender 4.3 PBR 3D assets.'
+      : 'Mỗi dự án là một thế giới nhỏ tự chủ — từ nghệ thuật sơn mài Tết Đinh Mùi 2027, sân thượng Hà Nội 3D nghe mưa Lo-Fi đến xe bánh mì giờ cao điểm 60 giây và bộ mô hình 3D Blender PBR.';
+    document.getElementById('secLive').textContent = en ? '8 Live Interactive Releases' : '8 Sản Phẩm Đang Chạy Trực Tiếp';
+    document.getElementById('sec3d').textContent = en ? 'Cozy Hanoi Street & Café 3D Pack (20× .GLB + 4× .STL)' : 'Bộ 20 Tài Sản 3D Phố Cổ & Quán Cà Phê Hà Nội (.GLB + .STL)';
+    if (window.__HUB_VIEWER__) window.__HUB_VIEWER__.loadModel(window.__HUB_VIEWER__.currentModel);
+  });
+})();
+</script>
+<script src="./viewer.bundle.js" defer></script>
+<script src="./telemetry.js" defer></script>
+</body>
+</html>
