@@ -241,7 +241,7 @@ footer {
   <div class="wrap nav-inner">
     <div class="brand"><span class="brand-dot"></span><span>Indie Craft Studio</span></div>
     <div class="nav-actions">
-      <a class="pill-btn" href="./b2b.html">B2B / Playable Ads</a>
+      <a class="pill-btn" href="./b2b.html">Café games &amp; ads</a>
       <button class="pill-btn" id="btnLang">VI / EN</button>
       <button class="pill-btn primary" id="btnOpenSupport">☕ Support / Pack</button>
     </div>
@@ -318,6 +318,7 @@ footer {
         <h3 class="card-title">Boba Drop! · Café Physics Merge</h3>
         <p class="card-desc" id="descBoba">Drop &amp; merge 10 kawaii Asian café treats — Tapioca Pearls, Mochi, Matcha Macarons, Egg Tarts &amp; Taiyaki — to unlock the Giant Miu Calico Latte Cup!</p>
         <a class="card-cta" href="https://trungledang.github.io/boba-drop/" target="_blank" rel="noopener">Play Boba Drop! →</a>
+        <a id="cafePDF" href="./miu-cafe.pdf" target="_blank" rel="noopener" style="display:block;color:#91dfcb;font-size:13px;text-align:center;padding:13px 0 3px;text-underline-offset:3px">Free café counter cards · A4 PDF (EN / VI) ↗</a>
       </div>
     </article>
 
@@ -375,14 +376,15 @@ footer {
         </div>
         <div class="spec-list">
           • <strong>20× glTF 2.0 (<code>.glb</code>)</strong> — 16 Blender 4.3 PBR props + 4 Sculta CAD models (Three.js, Godot, Unity, Unreal, Blender).<br>
-          • <strong>4× Watertight <code>.stl</code></strong> — ready for 3D printing (coaster, incense holder, menu stand, chopstick rest).<br>
+          • <strong>4× Watertight <code>.stl</code></strong> — use millimeters in your slicer. No physical print test yet.<br>
+          • <strong>Scale check</strong> — GLB in meters at 1×. The stand is 84 mm wide. Its slot is 72 × 3.6 mm and 2 mm deep.<br>
           • <strong>CC0 Commercial License</strong> — royalty-free for indie &amp; commercial games.
         </div>
       </div>
       <button class="btn-pack" id="btnGetPack">📦 Get Full 20-Asset Pack ($9 USD · CC0)</button>
       <div style="display:flex;gap:8px;margin-top:8px;">
-        <a class="pill-btn" href="./samples/bat-trang-teapot.glb" download style="flex:1;text-align:center;font-size:11.5px;">⬇ Free .GLB Sample</a>
-        <a class="pill-btn" href="./samples/celadon-tea-coaster.stl" download style="flex:1;text-align:center;font-size:11.5px;">⬇ Free .STL Sample</a>
+        <a class="pill-btn" id="sampleGLB" href="./samples/bat-trang-teapot.glb" download style="flex:1;text-align:center;font-size:11.5px;">⬇ Free .GLB Sample</a>
+        <a class="pill-btn" id="sampleSTL" href="./samples/celadon-tea-coaster.stl" download style="flex:1;text-align:center;font-size:11.5px;">⬇ Free .STL Sample</a>
       </div>
     </div>
   </section>
@@ -435,7 +437,7 @@ footer {
 
 <footer class="wrap">
   <span>© 2026 Indie Craft Studio · AI-Company Founder Portfolio</span>
-  <span>Built with Three.js, Blender 4.3.2 &amp; Web Audio</span>
+  <span>We count views, button use and previews in aggregate.</span>
 </footer>
 
 <div class="modal-backdrop" id="supportModal">
@@ -463,6 +465,7 @@ footer {
 <script>
 window.__STUDIO_LANG__ = (new URLSearchParams(location.search).get('lang') === 'vi' ? 'vi' : 'en');
 (function() {
+  if(window.__STUDIO_LANG__==='vi')document.getElementById('cafePDF').textContent='Bảng gấp cho quán · PDF A4 miễn phí (VI / EN) ↗';
   const modal = document.getElementById('supportModal');
   const note = document.getElementById('modalNote');
   const qrBox = document.getElementById('vietqrBox');
@@ -498,7 +501,7 @@ window.__STUDIO_LANG__ = (new URLSearchParams(location.search).get('lang') === '
   if (btnBuyAudio) {
     btnBuyAudio.addEventListener('click', () => {
       const cfg = window.STUDIO_CHECKOUT || {};
-      const url = cfg.audioPolarUrl || cfg.polarUrl;
+      const url = cfg.audioPolarUrl;
       if (url) window.open(url, '_blank', 'noopener');
     });
   }
@@ -506,7 +509,7 @@ window.__STUDIO_LANG__ = (new URLSearchParams(location.search).get('lang') === '
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => {
       const cfg = window.STUDIO_CHECKOUT || {};
-      const url = cfg.megaPolarUrl || cfg.polarUrl;
+      const url = cfg.megaPolarUrl;
       if (url) window.open(url, '_blank', 'noopener');
     });
   });
@@ -522,6 +525,7 @@ window.__STUDIO_LANG__ = (new URLSearchParams(location.search).get('lang') === '
   document.getElementById('btnLang').addEventListener('click', () => {
     window.__STUDIO_LANG__ = window.__STUDIO_LANG__ === 'vi' ? 'en' : 'vi';
     const en = window.__STUDIO_LANG__ === 'en';
+    document.getElementById('cafePDF').textContent = en ? 'Free café counter cards · A4 PDF (EN / VI) ↗' : 'Bảng gấp cho quán · PDF A4 miễn phí (VI / EN) ↗';
     document.getElementById('heroTitle').textContent = en
       ? 'Interactive Vietnamese Culture, 3D WebGL & Arcade.'
       : 'Trải nghiệm tương tác, 3D WebGL & văn hóa đường phố Việt Nam.';
